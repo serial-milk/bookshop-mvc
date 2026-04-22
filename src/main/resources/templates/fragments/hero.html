@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymelef.org">
+<body>
+<section th:fragment="hero">
+    <style>
+        :root {
+            --indigo-900: #312e81;
+            --indigo-800: #3730a3;
+            --indigo-600: #4f46e5;
+            --indigo-50: #eef2ff;
+        }
+
+        .hero-wrapper {
+            background: linear-gradient(135deg, var(--indigo-900) 0%, var(--indigo-800) 100%);
+            color: white;
+            padding: 5rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle background pattern */
+        .hero-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--indigo-50);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .btn-indigo-light {
+            background-color: white;
+            color: var(--indigo-900);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-indigo-light:hover {
+            background-color: var(--indigo-50);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline-white {
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            margin-left: 1rem;
+        }
+
+        .hero-image-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-card-mockup {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.3);
+            transform: rotate(-5deg);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+    </style>
+
+    <div class="hero-wrapper">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill shadow-sm">New Season Arrivals</span>
+                    <h1 class="hero-title">Your Next Great Adventure <br> <span class="text-info">Starts Here.</span></h1>
+                    <p class="hero-subtitle">
+                        Discover thousands of curated titles, from timeless classics to modern masterpieces. Free shipping on orders over $35.
+                    </p>
+                    <div class="d-flex">
+                        <a th:href="@{/shop}" class="btn btn-indigo-light">Shop Now</a>
+                        <a th:href="@{/about}" class="btn btn-outline-white">Our Story</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image-container d-none d-lg-block">
+                    <div class="book-card-mockup">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400" 
+                             alt="Featured Book" 
+                             class="img-fluid rounded shadow-sm">
+                        <div class="mt-3 text-dark">
+                            <small class="text-muted d-block">Current Bestseller</small>
+                            <strong class="d-block">The Indigo Chronicles</strong>
+                            <span class="text-primary fw-bold">$24.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
